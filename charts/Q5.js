@@ -4,6 +4,9 @@
  */
 (() => {
   const scriptUrl = document.currentScript && document.currentScript.src;
+  const stylesheetUrl = scriptUrl
+    ? new URL("./Q5.css", scriptUrl).href
+    : null;
   const annualPath = scriptUrl
     ? new URL("../Final%20Data/State%20and%20Territory%20Hospitalisation%20Injury%20Publication/state_territory_annual_injuries.csv", scriptUrl).href
     : "Final%20Data/State%20and%20Territory%20Hospitalisation%20Injury%20Publication/state_territory_annual_injuries.csv";
@@ -28,6 +31,17 @@
   const numberFormat = d3.format(",.0f");
 
   function init() {
+    if (stylesheetUrl) {
+      const existingStylesheet = document.querySelector('link[data-q5-stylesheet]');
+      if (!existingStylesheet) {
+        const stylesheet = document.createElement("link");
+        stylesheet.rel = "stylesheet";
+        stylesheet.href = stylesheetUrl;
+        stylesheet.dataset.q5Stylesheet = "true";
+        document.head.appendChild(stylesheet);
+      }
+    }
+
     const trendContainer = document.getElementById("trend-chart");
     const changeContainer = document.getElementById("change-chart");
     const jurisdictionSelect = document.getElementById("jurisdiction-select");

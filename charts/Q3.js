@@ -4,7 +4,7 @@
         ? new URL("../Final%20Data/First Nation Hospitalised Injuries/Q3.csv", scriptUrl).href
         : null;
     const stylesheetUrl = scriptUrl
-        ? new URL("./q3-age-charts.css", scriptUrl).href
+        ? new URL("./Q3.css", scriptUrl).href
         : null;
     const ageGroups = ["0-7", "8-16", "17-25", "26-39", "40-64", "65+"];
     const statuses = [
@@ -69,6 +69,7 @@
         const svg = d3.select(chart.querySelector(".age-butterfly-wrap svg"));
         const number = d3.format(",");
         const percent = d3.format(".1f");
+
         const statusColors = d3.scaleOrdinal()
             .domain(statuses.map(status => status.key))
             .range(statuses.map(status => status.color));
@@ -81,23 +82,33 @@
 
             const year = Number(yearSelect.value);
             const yearRows = rowsByYear.get(year);
+
             const height = width < 480 ? 410 : 460;
             const margin = { top: 58, right: 16, bottom: 42, left: 16 };
+
             const innerWidth = width - margin.left - margin.right;
             const innerHeight = height - margin.top - margin.bottom;
+
             const centerX = innerWidth / 2;
             const centerGap = width < 480 ? 84 : 112;
             const halfWidth = Math.max(0, (innerWidth - centerGap) / 2);
+
             const leftEdge = centerX - centerGap / 2;
             const rightEdge = centerX + centerGap / 2;
+
             const maxCount = d3.max(yearRows, row => d3.max(ageGroups, ageGroup => row.values[ageGroup]));
+
             const countScale = d3.scaleLinear()
                 .domain([0, maxCount])
                 .nice()
                 .range([0, halfWidth]);
+
             const tickValues = countScale.ticks(4);
+
             const rowHeight = innerHeight / ageGroups.length;
+
             const barHeight = Math.min(30, rowHeight * 0.58);
+
             const plot = svg.selectAll("g.age-butterfly-plot")
                 .data([null])
                 .join("g")
@@ -113,6 +124,7 @@
                 .attr("x", leftEdge - halfWidth / 2)
                 .attr("y", -30)
                 .text(statuses[0].label);
+
             plot.append("text")
                 .attr("class", "age-butterfly-status")
                 .attr("x", rightEdge + halfWidth / 2)
@@ -131,6 +143,7 @@
                         .attr("y2", innerHeight);
                 });
             });
+
             [leftEdge, rightEdge].forEach(x => plot.append("line")
                 .attr("class", "age-butterfly-center")
                 .attr("x1", x)
@@ -196,6 +209,7 @@
                         .text(number(value));
                 });
             });
+
             plot.append("text")
                 .attr("class", "age-butterfly-axis-title")
                 .attr("x", centerX)
@@ -246,6 +260,7 @@
         const maxShare = d3.max(rows, row =>
             d3.max(ageGroups, ageGroup => row.values[ageGroup] / row.total * 100)
         );
+
         const color = d3.scaleQuantize()
             .domain([0, maxShare])
             .range(d3.schemeYlOrRd[7]);
@@ -282,31 +297,39 @@
                 const panelX = stacked
                     ? margin.left
                     : margin.left + index * (panelWidth + panelGap);
+
                 const panelY = stacked
                     ? margin.top + index * (panelHeight + panelGap)
                     : margin.top;
+
                 const panel = svg.append("g")
                     .attr("class", "age-heatmap-panel")
                     .attr("transform", `translate(${panelX},${panelY})`);
+
                 const x = d3.scaleBand()
                     .domain(ageGroups)
                     .range([0, plotWidth])
                     .paddingInner(0.06)
                     .paddingOuter(0.02);
+
                 const y = d3.scaleBand()
                     .domain(years)
                     .range([0, plotHeight])
                     .paddingInner(0.08)
                     .paddingOuter(0.02);
+
                 const statusRows = rows
                     .filter(row => row.status === status.key)
                     .sort((a, b) => a.year - b.year);
+
                 const cells = statusRows.flatMap(row => ageGroups.map(ageGroup => ({
                     year: row.year,
                     ageGroup,
                     count: row.values[ageGroup],
                     share: row.values[ageGroup] / row.total * 100
                 })));
+
+
                 const plot = panel.append("g")
                     .attr("transform", `translate(${plotLeft},${plotTop})`);
 
@@ -315,6 +338,7 @@
                     .attr("x", panelWidth / 2)
                     .attr("y", 13)
                     .text(status.label);
+
                 plot.selectAll(".age-heatmap-cell")
                     .data(cells)
                     .join("rect")
@@ -330,6 +354,7 @@
                     .on("pointerenter pointermove", function (event, cell) {
                         showTooltip(event, cell, status, this);
                     })
+
                     .on("pointerleave", hideTooltip)
                     .on("focus", function (event, cell) {
                         showTooltip(null, cell, status, this);
@@ -340,15 +365,18 @@
                     .attr("class", "age-heatmap-axis")
                     .attr("transform", `translate(0,${plotHeight})`)
                     .call(d3.axisBottom(x).tickSizeOuter(0));
+
                 plot.append("g")
                     .attr("class", "age-heatmap-axis")
                     .call(d3.axisLeft(y).tickFormat(d3.format("d")).tickSizeOuter(0));
+
                 panel.append("text")
                     .attr("class", "age-heatmap-axis-title")
                     .attr("text-anchor", "middle")
                     .attr("x", plotLeft + plotWidth / 2)
                     .attr("y", plotTop + plotHeight + 37)
                     .text("Age group");
+
                 panel.append("text")
                     .attr("class", "age-heatmap-axis-title")
                     .attr("text-anchor", "middle")
@@ -359,12 +387,15 @@
             function showTooltip(event, cell, status, target) {
                 const wrapRect = chartWrap.getBoundingClientRect();
                 const targetRect = target.getBoundingClientRect();
+
                 const left = event
                     ? event.clientX - wrapRect.left
                     : targetRect.left + targetRect.width / 2 - wrapRect.left;
+
                 const top = event
                     ? event.clientY - wrapRect.top
                     : targetRect.top - wrapRect.top;
+                    
                 tooltip.textContent = `${cell.year} · ${status.label}\nAge ${cell.ageGroup}: ${number(cell.count)} hospitalisations (${percent(cell.share)}%)`;
                 tooltip.style.display = "block";
                 tooltip.style.left = `${Math.max(110, Math.min(wrapRect.width - 110, left))}px`;
@@ -403,7 +434,7 @@
         const stylesheet = document.createElement("link");
         stylesheet.rel = "stylesheet";
         stylesheet.href = stylesheetUrl;
-        stylesheet.onerror = () => showError(container, "Could not load q3-age-charts.css.");
+        stylesheet.onerror = () => showError(container, "Could not load Q3.css.");
         document.head.appendChild(stylesheet);
 
         d3.csv(dataUrl, row => {

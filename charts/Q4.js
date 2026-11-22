@@ -4,7 +4,7 @@
         ? new URL("../Final%20Data/First Nation Hospitalised Injuries/Q4.csv", scriptUrl).href
         : null;
     const stylesheetUrl = scriptUrl
-        ? new URL("./q4-region-donut.css", scriptUrl).href
+        ? new URL("./Q4.css", scriptUrl).href
         : null;
     const statuses = [
         { key: "First Nations people", label: "First Nations people" },
@@ -125,6 +125,7 @@
                     .attr("text-anchor", "middle")
                     .attr("y", -2)
                     .text(number);
+                    
                 group.selectAll(".q4-donut-total-label")
                     .data(["total"])
                     .join("text")
@@ -136,9 +137,11 @@
                 function showTooltip(event, item, slice) {
                     const wrapRect = wrap.getBoundingClientRect();
                     const sliceRect = slice.getBoundingClientRect();
+
                     const left = event
                         ? event.clientX - wrapRect.left
                         : sliceRect.left + sliceRect.width / 2 - wrapRect.left;
+                        
                     const top = event
                         ? event.clientY - wrapRect.top
                         : sliceRect.top - wrapRect.top;
@@ -178,7 +181,7 @@
         const stylesheet = document.createElement("link");
         stylesheet.rel = "stylesheet";
         stylesheet.href = stylesheetUrl;
-        stylesheet.onerror = () => showError(container, "Could not load q4-region-donut.css.");
+        stylesheet.onerror = () => showError(container, "Could not load Q4.css.");
         document.head.appendChild(stylesheet);
 
         d3.csv(dataUrl, row => {

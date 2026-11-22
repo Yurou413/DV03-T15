@@ -4,7 +4,7 @@
         ? new URL("../Final%20Data/First Nation Hospitalised Injuries/Q2.csv", scriptUrl).href
         : null;
     const stylesheetUrl = scriptUrl
-        ? new URL("./road-user-trends.css", scriptUrl).href
+        ? new URL("./Q2.css", scriptUrl).href
         : null;
     const statuses = [
         { key: "First Nations people", label: "First Nations people" },
@@ -120,22 +120,27 @@
             svg.append("desc").text(`Each line shows annual counts for a road-user category for ${status.label}. The five highest-count categories are highlighted in color; remaining categories are grey.`);
 
             const plot = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
             plot.append("g")
                 .attr("class", "road-chart-grid")
                 .call(d3.axisLeft(y).ticks(4).tickSize(-innerWidth).tickFormat(""));
+
             plot.append("g")
                 .attr("class", "road-chart-axis road-chart-x-axis")
                 .attr("transform", `translate(0,${innerHeight})`)
                 .call(d3.axisBottom(x).tickValues(tickYears).tickFormat(d3.format("d")).tickSizeOuter(0));
+
             plot.append("g")
                 .attr("class", "road-chart-axis road-chart-y-axis")
                 .call(d3.axisLeft(y).ticks(4).tickFormat(number).tickSizeOuter(0));
+
             svg.append("text")
                 .attr("class", "road-chart-axis-title")
                 .attr("text-anchor", "middle")
                 .attr("x", margin.left + innerWidth / 2)
                 .attr("y", height - 8)
                 .text("Calendar year");
+
             svg.append("text")
                 .attr("class", "road-chart-axis-title")
                 .attr("text-anchor", "middle")
@@ -145,8 +150,10 @@
             const line = d3.line()
                 .x(item => x(item.year))
                 .y(item => y(item.count));
+
             displaySeries.forEach(item => {
                 const categoryIndex = categories.indexOf(item.category);
+
                 plot.append("path")
                     .datum(item.values)
                     .attr("class", `road-chart-line ${item.isTop ? "top" : "other"}`)
@@ -176,13 +183,17 @@
 
             function showTooltip(event, value, item, point, selectedStatus) {
                 const wrapRect = chartWrap.getBoundingClientRect();
+
                 const pointRect = point.getBoundingClientRect();
+
                 const left = event
                     ? event.clientX - wrapRect.left
                     : pointRect.left + pointRect.width / 2 - wrapRect.left;
+
                 const top = event
                     ? event.clientY - wrapRect.top
                     : pointRect.top - wrapRect.top;
+
                 tooltip.textContent = `${value.year} · ${item.category} · ${selectedStatus.label}\n${number(value.count)} hospitalised injuries`;
                 tooltip.style.display = "block";
                 tooltip.style.left = `${Math.max(100, Math.min(wrapRect.width - 100, left))}px`;
@@ -196,6 +207,7 @@
         }
 
         statusSelect.addEventListener("change", draw);
+
         if (typeof ResizeObserver === "function") {
             new ResizeObserver(draw).observe(chartWrap);
         } else {
@@ -206,23 +218,27 @@
 
     function init() {
         const container = document.querySelector("#q2-chart");
+
         if (!container) {
             console.error("Road-user trend chart: add an element with id=\"q2-chart\" before loading Q2.js.");
             return;
         }
+
         if (!window.d3) {
             showError(container, "This chart needs D3.js v7 loaded before Q2.js.");
             return;
         }
+
         if (!dataUrl || !stylesheetUrl) {
             showError(container, "Unable to locate the road-user CSV or chart stylesheet.");
             return;
         }
 
         const stylesheet = document.createElement("link");
+
         stylesheet.rel = "stylesheet";
         stylesheet.href = stylesheetUrl;
-        stylesheet.onerror = () => showError(container, "Could not load road-user-trends.css.");
+        stylesheet.onerror = () => showError(container, "Could not load Q2.css.");
         document.head.appendChild(stylesheet);
 
         d3.csv(dataUrl, row => {
@@ -232,16 +248,19 @@
                     values[key] = row[key] === "" ? 0 : Number(row[key]);
                 }
             });
+
             return {
                 status: row["First Nations status"],
                 year: Number(row["Calendar year"]),
                 total: Number(row.Total),
                 values
             };
+
         }).then(rows => {
             const categories = rows.length
                 ? Object.keys(rows[0].values)
                 : [];
+                
             if (!rows.length || !categories.length || rows.some(row =>
                 !statuses.some(status => status.key === row.status) ||
                 !Number.isInteger(row.year) ||

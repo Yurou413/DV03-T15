@@ -1,14 +1,5 @@
-/**
- * COS30045 Data Visualisation - Starter Script
- * Group: DV03-T15
- * 
- * This file is prepared to load and parse your datasets using D3.js v7,
- * handle filter interactions, and render your visualisations.
- */
 
-// -----------------------------------------------------------------------------
 // 1. Global State / Filter Configuration
-// -----------------------------------------------------------------------------
 const state = {
     selectedYear: 'all',
     selectedMetric: 'hospitalisations', // 'hospitalisations' | 'bed_days'
@@ -20,14 +11,10 @@ const state = {
     // rawCauses: []
 };
 
-// -----------------------------------------------------------------------------
 // 2. DOM Elements & Event Listeners
-// -----------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
     initUIControls();
     
-    // Uncomment once you're ready to load your cleaned CSV data:
-    // loadDatasets();
 });
 
 /**
@@ -99,12 +86,8 @@ function initUIControls() {
     }
 }
 
-// -----------------------------------------------------------------------------
 // 3. Data Loading (D3.js)
-// -----------------------------------------------------------------------------
-/**
- * Loads CSV files and converts numeric columns
- */
+// Loads CSV files and converts numeric columns 
 function loadDatasets() {
     const annualTrendPath = "Final Data/First Nation Hospitalised Injuries/Annual Trend.csv";
 
@@ -123,17 +106,9 @@ function loadDatasets() {
     });
 }
 
-// -----------------------------------------------------------------------------
 // 4. Dashboard Update Handler
-// -----------------------------------------------------------------------------
-/**
- * Called whenever a filter or toggle changes to update all visualisations
- */
+// Called whenever a filter or toggle changes to update all visualisations
+
 function updateDashboard() {
-    // When your charts are ready, call your render/update functions here:
-    // updateAnnualTrendChart();
-    // updateCausesChart();
-    // updateDemographicsChart();
-    // updateGeographicChart();
 }
 

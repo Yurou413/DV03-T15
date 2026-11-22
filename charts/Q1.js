@@ -1,10 +1,12 @@
 (function () {
     const scriptUrl = document.currentScript && document.currentScript.src;
+
     const dataUrl = scriptUrl
         ? new URL("../Final%20Data/First Nation Hospitalised Injuries/Q1.csv", scriptUrl).href
         : null;
+
     const stylesheetUrl = scriptUrl
-        ? new URL("./indigenous-status-trends.css", scriptUrl).href
+        ? new URL("./Q1.css", scriptUrl).href
         : null;
 
     function showError(container, message) {
@@ -21,10 +23,12 @@
             firstNations: "#0f766e",
             nonIndigenous: "#7c3aed"
         };
+
         const series = [
             { key: "firstNations", name: "First Nations people", color: colors.firstNations },
             { key: "nonIndigenous", name: "Non-Indigenous", color: colors.nonIndigenous }
         ];
+
         const baseline = rows[0];
         const firstNationChange = (rows[rows.length - 1].firstNations / baseline.firstNations - 1) * 100;
         const nonIndigenousChange = (rows[rows.length - 1].nonIndigenous / baseline.nonIndigenous - 1) * 100;
@@ -68,22 +72,32 @@
             </div>`;
 
         const chart = container.querySelector(".indigenous-trend-chart");
+
         const legend = chart.querySelector(".trend-legend");
+
         const viewSelect = chart.querySelector("#q1-view");
+
         series.forEach(item => {
             const entry = document.createElement("span");
             entry.className = "trend-legend-item trend-legend-line";
             entry.innerHTML = `<span class="trend-swatch" style="background:${item.color}"></span><span>${item.name}</span>`;
             legend.appendChild(entry);
         });
+
         const totalEntry = document.createElement("span");
+
         totalEntry.className = "trend-legend-item trend-legend-total";
+
         totalEntry.innerHTML = '<span class="trend-swatch trend-bar-swatch"></span><span>Total hospitalisations</span>';
+
         legend.appendChild(totalEntry);
 
         const chartWrap = chart.querySelector(".trend-chart-wrap");
+
         const tooltip = chart.querySelector(".trend-tooltip");
+
         const svg = d3.select(chart.querySelector("svg"));
+
         let view = "combined";
         let resizeObserver;
 
@@ -100,27 +114,37 @@
                 bottom: 52,
                 left: width < 380 ? 48 : 58
             };
+
             const innerWidth = width - margin.left - margin.right;
             const innerHeight = height - margin.top - margin.bottom;
+
             const x = d3.scaleLinear()
                 .domain([rows[0].year - 0.6, rows[rows.length - 1].year + 0.6])
                 .range([0, innerWidth]);
+
             const minValue = d3.min(rows, row => d3.min(series, item => row[`${item.key}Change`]));
             const maxValue = d3.max(rows, row => d3.max(series, item => row[`${item.key}Change`]));
+
             const yDomain = [Math.min(-10, Math.floor(minValue / 10) * 10), Math.ceil(maxValue / 10) * 10];
+
             const y = showLines
                 ? d3.scaleLinear().domain(yDomain).nice().range([innerHeight, 0])
                 : null;
+
             const countY = d3.scaleLinear()
                 .domain([0, d3.max(rows, row => row.total) * 1.12])
                 .nice()
                 .range([innerHeight, 0]);
+
             const tickYears = width < 480
                 ? rows.filter((row, index) => index % 2 === 0 || index === rows.length - 1).map(row => row.year)
                 : rows.map(row => row.year);
+
             const barWidth = Math.min(26, innerWidth / (rows.length + 0.2) * 0.4);
 
+
             svg.selectAll("*").remove();
+
             svg.attr("viewBox", `0 0 ${width} ${height}`).attr("height", height);
             svg.attr("aria-label", view === "overview"
                 ? "Bar chart of total injury hospitalisations by year"
@@ -162,32 +186,38 @@
                     })
                     .on("blur", hideTooltip);
             }
+
             plot.append("g")
                 .attr("class", "trend-axis")
                 .attr("transform", `translate(0,${innerHeight})`)
                 .call(d3.axisBottom(x).tickValues(tickYears).tickFormat(d3.format("d")).tickSizeOuter(0));
+
             plot.append("g")
                 .attr("class", "trend-axis")
                 .call(showLines
                     ? d3.axisLeft(y).ticks(6).tickFormat(value => `${value}%`).tickSizeOuter(0)
                     : d3.axisLeft(countY).ticks(6).tickFormat(d3.format(".0s")).tickSizeOuter(0));
+
             if (view === "combined") {
                 plot.append("g")
                     .attr("class", "trend-axis")
                     .attr("transform", `translate(${innerWidth},0)`)
                     .call(d3.axisRight(countY).ticks(6).tickFormat(d3.format(".2s")).tickSizeOuter(0));
             }
+
             svg.append("text")
                 .attr("class", "trend-axis-title")
                 .attr("text-anchor", "middle")
                 .attr("x", margin.left + innerWidth / 2)
                 .attr("y", height - 8)
                 .text("Calendar year");
+
             svg.append("text")
                 .attr("class", "trend-axis-title")
                 .attr("text-anchor", "middle")
                 .attr("transform", `translate(15,${margin.top + innerHeight / 2}) rotate(-90)`)
                 .text(showLines ? "Change from 2011" : "Total hospitalisations");
+
             if (view === "combined") {
                 svg.append("text")
                     .attr("class", "trend-axis-title")
@@ -233,6 +263,7 @@
             });
 
             const annotationRow = showLines && rows.find(row => row.year === 2020);
+
             if (annotationRow) {
                 const xPoint = x(annotationRow.year);
                 const yPoint = y(annotationRow.firstNationsChange);
@@ -249,12 +280,14 @@
                     .attr("cy", yPoint)
                     .attr("r", 8)
                     .attr("class", "trend-annotation-ring");
+
                 annotation.append("line")
                     .attr("x1", xPoint)
                     .attr("y1", yPoint - 8)
                     .attr("x2", labelX)
                     .attr("y2", labelY + 4)
                     .attr("class", "trend-annotation-leader");
+
                 annotation.append("text")
                     .attr("x", labelX + (alignLeft ? -4 : 4))
                     .attr("y", labelY)
@@ -288,17 +321,22 @@
 
             function showBarTooltip(event, row, bar) {
                 const rowRect = chartWrap.getBoundingClientRect();
+
                 const barRect = bar.getBoundingClientRect();
+
                 const left = event
                     ? event.clientX - rowRect.left
                     : barRect.left + barRect.width / 2 - rowRect.left;
+
                 const top = event
                     ? event.clientY - rowRect.top
                     : barRect.top - rowRect.top;
+
                 tooltip.innerHTML = `<strong style="color:#0f766e">Total hospitalisations · ${row.year}</strong>
                     <div>Total: ${number(row.total)}</div>
                     <div>First Nations people: ${number(row.firstNations)}</div>
                     <div>Non-Indigenous: ${number(row.nonIndigenous)}</div>`;
+
                 tooltip.style.display = "block";
                 tooltip.style.left = `${Math.max(100, Math.min(rowRect.width - 100, left))}px`;
                 tooltip.style.top = `${Math.max(8, top)}px`;
@@ -315,7 +353,9 @@
             legend.querySelectorAll(".trend-legend-line").forEach(entry => {
                 entry.hidden = view === "overview";
             });
+
             totalEntry.hidden = view === "difference";
+            
             totalEntry.querySelector(".trend-bar-swatch").style.backgroundColor =
                 view === "overview" ? "#60a5fa" : "#2563eb";
             draw();
@@ -347,7 +387,7 @@
         }
 
         if (!stylesheetUrl) {
-            showError(container, "Unable to locate indigenous-status-trends.css. Load this script as a file.");
+            showError(container, "Unable to locate Q1.css. Load this script as a file.");
             return;
         }
 
@@ -356,7 +396,7 @@
         stylesheet.href = stylesheetUrl;
         stylesheet.dataset.indigenousStatusTrends = "true";
         stylesheet.onerror = () => {
-            showError(container, "Could not load indigenous-status-trends.css. Keep it beside the chart script.");
+            showError(container, "Could not load Q1.css. Keep it beside the chart script.");
         };
         document.head.appendChild(stylesheet);
 
