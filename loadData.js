@@ -17,9 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
 });
 
-/**
- * Sets up event listeners for filters and metric buttons
- */
+/* Sets up event listeners for filters and metric buttons */
 function initUIControls() {
     // Year filter dropdown
     const yearSelect = document.getElementById('filter-year');

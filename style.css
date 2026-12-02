@@ -1,12 +1,8 @@
-/* ==========================================================================
-   COS30045 Data Visualisation - Assignment Dashboard Stylesheet
+/* COS30045 Data Visualisation - Assignment Dashboard Stylesheet
    Data Visualisation Group 15 (DV03-T15)
-   Modern, cohesive styling featuring royal purple & pastel purple accents
-   ========================================================================== */
+*/
 
-/* --------------------------------------------------------------------------
-   1. Design Tokens & CSS Variables (Purple & Pastel Purple Palette)
-   -------------------------------------------------------------------------- */
+/* 1. Design Tokens & CSS Variables (Purple & Pastel Purple Palette) */
 :root {
     /* Primary Theme: Royal Purple & Pastel Purple */
     --primary: #6d28d9;
@@ -69,9 +65,7 @@
     --max-content-width: 1140px;
 }
 
-/* --------------------------------------------------------------------------
-   2. Reset & Global Base
-   -------------------------------------------------------------------------- */
+/* 2. Reset & Global Base */
 *,
 *::before,
 *::after {
@@ -96,9 +90,7 @@ body {
     flex-direction: column;
 }
 
-/* --------------------------------------------------------------------------
-   3. Header & Navigation (Matching Course Assignment Structure)
-   -------------------------------------------------------------------------- */
+/* 3. Header & Navigation */
 header {
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(8px);
@@ -178,9 +170,7 @@ nav {
     font-weight: 600;
 }
 
-/* --------------------------------------------------------------------------
-   4. Main Content Layout
-   -------------------------------------------------------------------------- */
+/* 4. Main Content Layout */
 main {
     max-width: var(--max-content-width);
     width: 100%;
@@ -225,9 +215,7 @@ p {
     line-height: 1.7;
 }
 
-/* --------------------------------------------------------------------------
-   5. Hero / Intro Key Insights Box
-   -------------------------------------------------------------------------- */
+/* 5. Hero / Intro Key Insights Box*/
 .hero-intro {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -341,9 +329,7 @@ p {
     box-shadow: 0 2px 6px rgba(109, 40, 217, 0.12);
 }
 
-/* --------------------------------------------------------------------------
-   6. Chart Sections / Cards (Data Story)
-   -------------------------------------------------------------------------- */
+/* 6. Chart Sections / Cards (Data Story) */
 #charts {
     display: flex;
     flex-direction: column;
@@ -412,9 +398,7 @@ p {
     display: block;
 }
 
-/* --------------------------------------------------------------------------
-   7. Filter Controls & Toolbar
-   -------------------------------------------------------------------------- */
+/* 7. Filter Controls & Toolbar */
 .controls-panel {
     display: flex;
     align-items: center;
@@ -460,9 +444,7 @@ p {
     box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.18);
 }
 
-/* --------------------------------------------------------------------------
-   8. Specific D3 Chart Elements (Axes, Lines, Points, Bars, Labels)
-   -------------------------------------------------------------------------- */
+/* 8. Specific D3 Chart Elements (Axes, Lines, Points, Bars, Labels) */
 .axis text {
     font-family: var(--font-sans);
     font-size: 0.75rem;
@@ -504,9 +486,7 @@ p {
     margin-top: 1rem;
 }
 
-/* --------------------------------------------------------------------------
-   9. Data Attribution / About Section
-   -------------------------------------------------------------------------- */
+/* 9. Data Attribution / About Section */
 .data-source-section {
     background: linear-gradient(180deg, #ffffff 0%, var(--surface-alt) 100%);
     border: 1px solid var(--primary-border);
@@ -537,9 +517,7 @@ p {
     color: var(--primary-hover);
 }
 
-/* --------------------------------------------------------------------------
-   10. Footer (Purple & Pastel Purple Gradient Theme)
-   -------------------------------------------------------------------------- */
+/* 10. Footer (Purple & Pastel Purple Gradient Theme) */
 footer {
     background: linear-gradient(180deg, #ffffff 0%, #faf5ff 45%, #f3e8ff 100%);
     border-top: 1px solid #e9d5ff;
@@ -585,9 +563,7 @@ footer strong {
     font-weight: 500;
 }
 
-/* --------------------------------------------------------------------------
-   11. Responsive Breakpoints
-   -------------------------------------------------------------------------- */
+/* 11. Responsive Breakpoints */
 @media (max-width: 768px) {
     nav {
         flex-direction: column;
